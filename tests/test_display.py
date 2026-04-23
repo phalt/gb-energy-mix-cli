@@ -13,6 +13,7 @@ def render_to_str(panel: Panel) -> str:
     console.print(panel)
     return buf.getvalue()
 
+
 SAMPLE_GENERATION = [
     {"fuel": "wind", "perc": 35.2},
     {"fuel": "gas", "perc": 28.1},

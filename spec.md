@@ -5,8 +5,8 @@ A CLI tool that pretty-prints the current GB electricity generation mix in the t
 ## Command
 
 ```
-gbeng mix          # live-refreshing display (default)
-gbeng mix --once   # print once and exit
+gbeng mix          # print once and exit (default)
+gbeng mix --live   # live-refreshing display until Ctrl+C
 ```
 
 ## Data source
@@ -56,12 +56,12 @@ The output is a `rich` panel titled **GB Electricity Grid** containing:
 ## Phases
 
 - [x] Phase 1 — Project scaffold (pyproject.toml, Makefile, package layout, CLAUDE.md, spec.md)
-- [ ] Phase 2 — API module (`gbeng/api.py`) with `fetch_generation` and `fetch_intensity`
-- [ ] Phase 3 — Display module (`gbeng/display.py`) with `render()` returning a `rich` Panel
-- [ ] Phase 4 — CLI (`gbeng/cli.py`) with `gbeng mix` (live) and `gbeng mix --once`
-- [ ] Phase 5 — Tests for display rendering and API response parsing
-- [ ] Phase 6 — README with install instructions and screenshot
-- [ ] Phase 7 — PyPI publish via GitHub Actions (`deploy.yml`)
+- [x] Phase 2 — API module (`gbeng/api.py`) with `fetch_generation` and `fetch_intensity`
+- [x] Phase 3 — Display module (`gbeng/display.py`) with `render()` returning a `rich` Panel
+- [x] Phase 4 — CLI (`gbeng/cli.py`) with `gbeng mix` (live) and `gbeng mix --once`
+- [x] Phase 5 — Tests for display rendering and API response parsing
+- [x] Phase 6 — README with install instructions and screenshot
+- [x] Phase 7 — PyPI publish via GitHub Actions (`deploy.yml`)
 
 ## Non-goals
 

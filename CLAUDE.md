@@ -34,13 +34,13 @@ make test           # uv run pytest
 make lint           # uv run ruff check .
 make format         # uv run ruff format .
 make clean          # remove __pycache__, dist, egg-info
-uv run gbeng mix --once   # print current mix and exit
-uv run gbeng mix          # live-refreshing display
+uv run gbeng mix          # print current mix and exit
+uv run gbeng mix --live   # live-refreshing display
 ```
 
 ## Implementation progress
 
-Current phase: **Phase 1 — Project scaffold**
+Current phase: **Complete — all phases shipped**
 
 After completing each phase, check it off in `spec.md` and update the current phase note here.
 

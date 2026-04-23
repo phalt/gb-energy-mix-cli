@@ -19,8 +19,8 @@ def main():
 
 
 @main.command()
-@click.option("--once", is_flag=True, help="Print once and exit instead of running live.")
-def mix(once: bool):
+@click.option("--live", is_flag=True, help="Refresh continuously until Ctrl+C.")
+def mix(live: bool):
     """Show the current GB generation mix and carbon intensity."""
     console = Console()
 
@@ -32,12 +32,12 @@ def mix(once: bool):
 
     fetched_at = datetime.now()
 
-    if once:
+    if not live:
         console.print(render(generation, intensity, fetched_at))
         return
 
     last_fetch = time.monotonic()
-    with Live(render(generation, intensity, fetched_at), console=console, refresh_per_second=1) as live:
+    with Live(render(generation, intensity, fetched_at), console=console, refresh_per_second=1) as live_display:
         while True:
             time.sleep(RENDER_INTERVAL)
             if time.monotonic() - last_fetch > FETCH_INTERVAL:
@@ -48,4 +48,4 @@ def mix(once: bool):
                 except httpx.HTTPError:
                     pass  # keep showing stale data
                 last_fetch = time.monotonic()
-            live.update(render(generation, intensity, fetched_at))
+            live_display.update(render(generation, intensity, fetched_at))
