@@ -48,7 +48,7 @@ gbeng mix --live
 │  hydro      2.1%  ██                                              │
 │  biomass    1.1%  █                                               │
 │                                                                   │
-│  Fetched 12:34:56 · data from api.carbonintensity.org.uk · ^C    │
+│  Fetched 2026-04-23 12:34:56 · data from api.carbonintensity.org.uk · ^C  │
 ╰───────────────────────────────────────────────────────────────────╯
 ```
 

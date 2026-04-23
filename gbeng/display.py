@@ -47,7 +47,7 @@ def render(generation: list[dict], intensity: dict, fetched_at: datetime) -> Pan
     )
 
     footer = Text(
-        f"Fetched {fetched_at:%H:%M:%S} · data from api.carbonintensity.org.uk · Ctrl+C to quit",
+        f"Fetched {fetched_at:%Y-%m-%d %H:%M:%S} · data from api.carbonintensity.org.uk · Ctrl+C to quit",
         style="dim",
     )
 
