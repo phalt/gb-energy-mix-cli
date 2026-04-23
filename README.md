@@ -34,23 +34,7 @@ gbeng mix --live
 
 ## Example output
 
-```text
-╭─ GB Electricity Grid ────────────────────────────────────────────╮
-│ Carbon intensity: 142 gCO₂/kWh (moderate)                        │
-│                                                                   │
-│          Generation mix                                           │
-│  Fuel      Share                                                  │
-│  wind      35.2%  ███████████████████████████████████            │
-│  gas       28.1%  ████████████████████████████                   │
-│  nuclear   20.0%  ████████████████████                           │
-│  solar      8.5%  ████████                                        │
-│  imports    5.0%  █████                                           │
-│  hydro      2.1%  ██                                              │
-│  biomass    1.1%  █                                               │
-│                                                                   │
-│  Fetched 2026-04-23 12:34:56 · data from api.carbonintensity.org.uk · ^C  │
-╰───────────────────────────────────────────────────────────────────╯
-```
+![https://paulwrites.software/assets/gb-eng.png](https://paulwrites.software/assets/gb-eng.png)
 
 ## Development
 
