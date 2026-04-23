@@ -16,6 +16,8 @@ Or with [uv](https://docs.astral.sh/uv/):
 uv tool install gbeng
 ```
 
+Note that if you use `uv` you don't even need to install it, just run `uvx`!
+
 ## Usage
 
 Print current mix and exit:
