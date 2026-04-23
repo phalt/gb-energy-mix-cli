@@ -23,3 +23,7 @@ clean:  ## Clear any cache files and build outputs
 	rm -rf dist/
 	find . -type d -name __pycache__ -exec rm -rf {} +
 	find . -type d -name "*.egg-info" -exec rm -rf {} +
+
+release:  ## Build and publish the package to PyPI
+	uv build
+	uv publish
