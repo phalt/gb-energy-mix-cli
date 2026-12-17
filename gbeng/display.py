@@ -41,6 +41,7 @@ def render(grid: Grid) -> Panel:
             _headline(grid),
             Text(),
             MixStrip(current.mix),
+            Text(),  # A gap, so the strip and the first table bar do not touch.
             _mix_table(current.mix),
             Text("\nGeneration mix, last 24 hours", style="bold"),
             MixHistoryChart(grid.mix_history),

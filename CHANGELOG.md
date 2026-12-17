@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [0.4.0] - 2026-12-17
 
+### Fixed
+
+- A blank line now separates the mix strip from the per-fuel bars. They used to touch.
+
 ### Changed
 
 - `gbeng` with no command opens the live dashboard. `gbeng mix --live` is removed.
