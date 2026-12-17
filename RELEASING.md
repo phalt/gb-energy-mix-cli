@@ -25,8 +25,8 @@ gbeng is published to [PyPI](https://pypi.org/project/gbeng/) from your machine 
 
    ```bash
    git switch main && git pull
-   uv run gbeng mix
-   uv run gbeng mix --live
+   uv run gbeng snapshot
+   uv run gbeng
    ```
 
 6. Release:
@@ -41,7 +41,7 @@ gbeng is published to [PyPI](https://pypi.org/project/gbeng/) from your machine 
 
    ```bash
    uvx gbeng@X.Y.Z --version
-   uvx gbeng@X.Y.Z mix
+   uvx gbeng@X.Y.Z snapshot
    ```
 
 ## If something goes wrong

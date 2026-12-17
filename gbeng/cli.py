@@ -5,22 +5,23 @@ from gbeng.api import GridError, fetch_grid
 from gbeng.display import render
 
 
-@click.group()
+@click.group(invoke_without_command=True)
 @click.version_option(package_name="gbeng")
-def main():
-    """GB electricity grid mix in your terminal."""
+@click.pass_context
+def main(ctx: click.Context):
+    """GB electricity grid mix in your terminal.
+
+    With no command, open the live dashboard. It refreshes every 5 minutes.
+    """
+    if ctx.invoked_subcommand is None:
+        from gbeng.tui import GridApp  # Textual is slow to import; keep the snapshot path fast.
+
+        GridApp().run()
 
 
 @main.command()
-@click.option("--live", is_flag=True, help="Open the live dashboard. It refreshes every 5 minutes.")
-def mix(live: bool):
-    """Show the GB generation mix, carbon intensity, and the next 24 hours of forecast."""
-    if live:
-        from gbeng.tui import GridApp  # Textual is slow to import; keep the one-shot path fast.
-
-        GridApp().run()
-        return
-
+def snapshot():
+    """Print the GB generation mix, carbon intensity, and the next 24 hours of forecast, then exit."""
     try:
         grid = fetch_grid()
     except GridError as exc:

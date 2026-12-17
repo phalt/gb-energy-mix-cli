@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- `gbeng` with no command opens the live dashboard. `gbeng mix --live` is removed.
+- `gbeng mix` is renamed to `gbeng snapshot`. There is no `mix` alias.
+
+### Added
+
+- The dashboard remembers the theme you pick (Ctrl+P) in `~/.config/gbeng/config.json`.
+
 ## [0.3.0] - Unreleased
 
 ### Added

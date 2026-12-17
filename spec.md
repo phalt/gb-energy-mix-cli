@@ -5,8 +5,8 @@ A CLI that shows the GB electricity generation mix and carbon intensity in the t
 ## Commands
 
 ```
-gbeng mix          # print a snapshot and exit
-gbeng mix --live   # live dashboard (Textual) until q or Ctrl+C
+gbeng              # live dashboard (Textual) until q or Ctrl+C
+gbeng snapshot     # print a snapshot and exit
 gbeng --version
 ```
 
@@ -36,10 +36,14 @@ All charts size to the terminal width. Times show in the local time zone.
 
 Colours are hex values, not ANSI names, because terminal themes and Textual remap ANSI colours. See `FUEL_COLOURS` and `INTENSITY_COLOURS` in `gbeng/display.py`.
 
+## Settings
+
+The dashboard saves the theme picked in the command palette (Ctrl+P) to `$XDG_CONFIG_HOME/gbeng/config.json` (default `~/.config/gbeng/config.json`), and applies it on the next run. `gbeng.config` reads and writes this file. A missing, broken or unwritable file is ignored. An unknown theme name is ignored.
+
 ## Non-goals
 
 - No scraping of third-party websites.
-- No config file or persistent state.
+- No cache or other persistent state, apart from the settings file below.
 
 ## Ideas
 

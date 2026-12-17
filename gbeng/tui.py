@@ -6,6 +6,7 @@ from textual.binding import Binding
 from textual.containers import VerticalScroll
 from textual.widgets import Footer, Header, Static
 
+from gbeng import config
 from gbeng.api import GridError, fetch_grid
 from gbeng.display import clock, render
 from gbeng.grid import Grid
@@ -34,6 +35,10 @@ class GridApp(App):
         yield Footer()
 
     def on_mount(self) -> None:
+        saved = config.load().get("theme")
+        if saved in self.available_themes:
+            self.theme = saved
+        self.theme_changed_signal.subscribe(self, lambda theme: config.save(theme=theme.name))
         self.action_refresh()
         self.set_interval(self._refresh_seconds, self.action_refresh)
 
