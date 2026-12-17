@@ -2,7 +2,7 @@
 
 ## Project overview
 
-`gbeng` is a CLI tool that pretty-prints the current GB electricity generation mix in the terminal. See `spec.md` for the full specification.
+`gbeng` is a CLI that shows the GB electricity generation mix, carbon intensity and forecast in the terminal, as a snapshot or a live Textual dashboard. See `spec.md` for the full specification.
 
 ## Reference project
 
@@ -21,10 +21,13 @@ All structural decisions (layout, tooling, conventions) follow [phalt/paulblish]
 ## Key rules
 
 - Every implementation change must include tests.
+- Every user-visible change gets a line under `## [Unreleased]` in `CHANGELOG.md`.
 - No scraping — use `https://api.carbonintensity.org.uk` directly.
 - API fetches use `httpx` (sync client). No async.
-- Display is built with `rich`. Do not add `plotext` unless the user asks.
-- `display.render()` must be a pure function — takes data, returns a `rich.panel.Panel`.
+- Display is built with `rich`. Charts are custom rich renderables. Do not add `plotext` unless the user asks.
+- The live dashboard is a `textual` app. It shows `render()` output and adds keys and refresh only.
+- `display.render()` must be a pure function — takes a `Grid`, returns a `rich.panel.Panel`.
+- Parse API JSON into `gbeng.grid` types in `api.py` only. Everything else uses those types.
 
 ## Development commands
 
@@ -34,18 +37,15 @@ make test           # uv run pytest
 make lint           # uv run ruff check .
 make format         # uv run ruff format .
 make clean          # remove __pycache__, dist, egg-info
+make release        # publish to PyPI; see RELEASING.md
 uv run gbeng mix          # print current mix and exit
-uv run gbeng mix --live   # live-refreshing display
+uv run gbeng mix --live   # live dashboard
 ```
-
-## Implementation progress
-
-Current phase: **Complete — all phases shipped**
-
-After completing each phase, check it off in `spec.md` and update the current phase note here.
 
 ## Architecture
 
+- `grid.py` — domain types (`Grid`, `MixPeriod`, `IntensityPeriod`) and pure helpers such as `greenest_window()`
+- `api.py` — `fetch_grid()` using httpx; raises `GridError` for any network or response problem
+- `display.py` — `render(grid)` → `rich.panel.Panel`, plus the chart renderables
+- `tui.py` — `GridApp`, the Textual live dashboard
 - `cli.py` — click entry point (`main` group, `mix` command)
-- `api.py` — `fetch_generation()`, `fetch_intensity()` using httpx
-- `display.py` — `render(generation, intensity, fetched_at)` → `rich.panel.Panel`

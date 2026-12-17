@@ -1,71 +1,48 @@
 # gbeng spec
 
-A CLI tool that pretty-prints the current GB electricity generation mix in the terminal, with colour-coded bars and carbon intensity, powered by the NESO Carbon Intensity API.
+A CLI that shows the GB electricity generation mix and carbon intensity in the terminal, from the NESO Carbon Intensity API.
 
-## Command
+## Commands
 
 ```
-gbeng mix          # print once and exit (default)
-gbeng mix --live   # live-refreshing display until Ctrl+C
+gbeng mix          # print a snapshot and exit
+gbeng mix --live   # live dashboard (Textual) until q or Ctrl+C
+gbeng --version
 ```
 
 ## Data source
 
-All data comes from the free, unauthenticated NESO Carbon Intensity API at `https://api.carbonintensity.org.uk`.
+All data comes from `https://api.carbonintensity.org.uk`. Each fetch makes two requests:
 
-- `/generation` — current generation mix (fuel type + percentage share)
-- `/intensity` — current carbon intensity (gCO₂/kWh + index label)
+- `/generation/{now-24h}/{now}`: the generation mix for each half-hour period in the last 24 hours. The latest period is the current mix.
+- `/intensity/{now-24h}/{now+24h}`: carbon intensity per half-hour period. Past periods have an `actual` value. Future periods have only a `forecast`.
 
-The API updates every 30 minutes. The live display re-fetches every 5 minutes and re-renders every 2 seconds (so the clock stays live without hammering the API).
+`gbeng.api.fetch_grid()` parses both responses into a `gbeng.grid.Grid`. Any HTTP error or unexpected response becomes a `GridError`. Nothing past the API boundary reads raw JSON.
+
+The API publishes every 30 minutes. The live dashboard fetches every 5 minutes in a worker thread, so the UI never blocks. If a fetch fails, the dashboard keeps the last good data and shows a notification.
 
 ## Display
 
-The output is a `rich` panel titled **GB Electricity Grid** containing:
+`gbeng.display.render(grid)` is a pure function that returns a `rich.panel.Panel`. The snapshot prints it and the dashboard shows it. The panel contains:
 
-1. **Header line** — carbon intensity in gCO₂/kWh and the index label (very low / low / moderate / high / very high), colour-coded green → red.
-2. **Generation mix table** — one row per fuel type, sorted by share descending:
-   - Fuel name
-   - Percentage share (e.g. `35.2%`)
-   - Colour-coded bar made of `█` characters, one per integer percentage point
-3. **Footer line** — fetch timestamp and data attribution, dimmed.
+1. **Headline.** Current carbon intensity, its index label, and "(forecast)" when no actual value exists yet. Below it, the greenest 2-hour window in the next 24 hours.
+2. **Mix strip.** One full-width bar split by fuel share.
+3. **Mix table.** One row per fuel, sorted by share, with a bar scaled to 100%.
+4. **Mix history.** Stacked columns for the last 24 hours. Fuels stack in `FUEL_ORDER` (low-carbon at the bottom, fossil at the top).
+5. **Intensity chart.** Columns for the last 24 hours and the next 24 hours, coloured by index. Forecast columns are dimmed. A `▲now` marker sits under the current period.
+6. **Footer.** The half-hour period of the mix, the fetch time, and attribution.
 
-### Fuel colours
+All charts size to the terminal width. Times show in the local time zone.
 
-| Fuel | Colour |
-|---|---|
-| wind | green |
-| solar | bright_yellow |
-| nuclear | magenta |
-| hydro | cyan |
-| biomass | yellow |
-| gas | red |
-| coal | bright_black |
-| imports | blue |
-| other | white |
-
-### Intensity index colours
-
-| Index | Colour |
-|---|---|
-| very low | bright_green |
-| low | green |
-| moderate | yellow |
-| high | red |
-| very high | bright_red |
-
-## Phases
-
-- [x] Phase 1 — Project scaffold (pyproject.toml, Makefile, package layout, CLAUDE.md, spec.md)
-- [x] Phase 2 — API module (`gbeng/api.py`) with `fetch_generation` and `fetch_intensity`
-- [x] Phase 3 — Display module (`gbeng/display.py`) with `render()` returning a `rich` Panel
-- [x] Phase 4 — CLI (`gbeng/cli.py`) with `gbeng mix` (live) and `gbeng mix --once`
-- [x] Phase 5 — Tests for display rendering and API response parsing
-- [x] Phase 6 — README with install instructions and screenshot
-- [x] Phase 7 — PyPI publish via GitHub Actions (`deploy.yml`)
+Colours are hex values, not ANSI names, because terminal themes and Textual remap ANSI colours. See `FUEL_COLOURS` and `INTENSITY_COLOURS` in `gbeng/display.py`.
 
 ## Non-goals
 
-- No scraping of third-party websites (Kate's grid site or Gridwatch)
-- No regional breakdown in v1 (NESO does have a `/regional` endpoint — future work)
-- No historical charts in v1 (plotext integration possible later)
-- No config file or persistent state
+- No scraping of third-party websites.
+- No config file or persistent state.
+
+## Ideas
+
+- Regional view from the `/regional` endpoint, by postcode.
+- `--json` output for scripts.
+- Longer history (up to 14 days per request).
