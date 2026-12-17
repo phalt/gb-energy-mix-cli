@@ -15,23 +15,34 @@ uv tool install gbeng
 Or run it without installing:
 
 ```bash
-uvx gbeng mix
+uvx gbeng
 ```
 
 `pip install gbeng` also works. gbeng needs Python 3.14.
 
 ## Usage
 
+Open the live dashboard. It fetches new data every 30 seconds. Press `r` to refresh now and `q` to quit. Press Ctrl+P to change the theme; gbeng remembers it for next time.
+
+Settings live in `~/.config/gbeng/config.json` (or `$XDG_CONFIG_HOME/gbeng/config.json`):
+
+```json
+{
+  "theme": "nord",
+  "refresh_seconds": 60
+}
+```
+
+`refresh_seconds` sets how often the dashboard fetches new data. The minimum is 5.
+
+```bash
+gbeng
+```
+
 Print a snapshot and exit:
 
 ```bash
-gbeng mix
-```
-
-Open the live dashboard. It fetches new data every 5 minutes. Press `r` to refresh now and `q` to quit.
-
-```bash
-gbeng mix --live
+gbeng snapshot
 ```
 
 Both show:

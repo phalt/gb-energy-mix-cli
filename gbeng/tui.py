@@ -6,11 +6,10 @@ from textual.binding import Binding
 from textual.containers import VerticalScroll
 from textual.widgets import Footer, Header, Static
 
+from gbeng import config
 from gbeng.api import GridError, fetch_grid
 from gbeng.display import clock, render
 from gbeng.grid import Grid
-
-REFRESH_SECONDS = 300  # The API publishes every 30 minutes.
 
 
 class GridApp(App):
@@ -22,10 +21,10 @@ class GridApp(App):
     ]
     CSS = "VerticalScroll { padding: 0 1; }"
 
-    def __init__(self, fetch: Callable[[], Grid] = fetch_grid, refresh_seconds: float = REFRESH_SECONDS):
+    def __init__(self, fetch: Callable[[], Grid] = fetch_grid, refresh_seconds: float | None = None):
         super().__init__()
         self._fetch = fetch
-        self._refresh_seconds = refresh_seconds
+        self._refresh_seconds = config.refresh_seconds() if refresh_seconds is None else refresh_seconds
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=True)
@@ -34,6 +33,10 @@ class GridApp(App):
         yield Footer()
 
     def on_mount(self) -> None:
+        saved = config.load().get("theme")
+        if saved in self.available_themes:
+            self.theme = saved
+        self.theme_changed_signal.subscribe(self, lambda theme: config.save(theme=theme.name))
         self.action_refresh()
         self.set_interval(self._refresh_seconds, self.action_refresh)
 

@@ -38,8 +38,8 @@ make lint           # uv run ruff check .
 make format         # uv run ruff format .
 make clean          # remove __pycache__, dist, egg-info
 make release        # publish to PyPI; see RELEASING.md
-uv run gbeng mix          # print current mix and exit
-uv run gbeng mix --live   # live dashboard
+uv run gbeng              # live dashboard
+uv run gbeng snapshot     # print current mix and exit
 ```
 
 ## Architecture
@@ -48,4 +48,5 @@ uv run gbeng mix --live   # live dashboard
 - `api.py` — `fetch_grid()` using httpx; raises `GridError` for any network or response problem
 - `display.py` — `render(grid)` → `rich.panel.Panel`, plus the chart renderables
 - `tui.py` — `GridApp`, the Textual live dashboard
-- `cli.py` — click entry point (`main` group, `mix` command)
+- `config.py` — load and save the settings file (`~/.config/gbeng/config.json`)
+- `cli.py` — click entry point (`main` group opens the dashboard, `snapshot` command)

@@ -1,6 +1,6 @@
 [project]
 name = "gbeng"
-version = "0.3.0"
+version = "0.4.0"
 description = "The GB electricity generation mix, carbon intensity and forecast in your terminal"
 authors = [{ name = "Paul Hallett", email = "paulandrewhallett@gmail.com" }]
 license = { text = "MIT" }

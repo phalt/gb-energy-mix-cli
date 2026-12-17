@@ -3,6 +3,7 @@ import asyncio
 import pytest
 from textual.widgets import Static
 
+from gbeng import config
 from gbeng.api import GridError
 from gbeng.tui import GridApp
 from tests.factories import make_grid
@@ -71,3 +72,35 @@ def test_quit_keys_exit(key):
             return app.is_running
 
     assert asyncio.run(run()) is False
+
+
+def test_saved_theme_is_applied_and_changes_are_saved():
+    config.save(theme="nord")
+
+    async def run():
+        app = GridApp(fetch=FakeApi(make_grid()))
+        async with app.run_test() as pilot:
+            await pilot.pause()
+            assert app.theme == "nord"
+            app.theme = "dracula"
+            await pilot.pause()
+
+    asyncio.run(run())
+    assert config.load() == {"theme": "dracula"}
+
+
+def test_unknown_saved_theme_is_ignored():
+    config.save(theme="no-such-theme")
+
+    async def run():
+        app = GridApp(fetch=FakeApi(make_grid()))
+        async with app.run_test() as pilot:
+            await pilot.pause()
+            return app.theme
+
+    assert asyncio.run(run()) == "textual-dark"
+
+
+def test_refresh_rate_comes_from_config():
+    config.save(refresh_seconds=45)
+    assert GridApp(fetch=FakeApi(make_grid()))._refresh_seconds == 45
