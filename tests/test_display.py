@@ -67,3 +67,9 @@ def test_render_fits_terminal_width(width):
 )
 def test_allocate_fills_exactly(shares, cells, expected):
     assert allocate(shares, cells) == expected
+
+
+def test_blank_line_between_mix_strip_and_fuel_bars():
+    lines = text_of(render(make_grid())).splitlines()
+    strip = next(i for i, line in enumerate(lines) if "█" in line or "▀" in line or "▄" in line)
+    assert lines[strip + 1].strip("│ ") == ""
