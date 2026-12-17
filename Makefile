@@ -13,6 +13,7 @@ format: ## Format the code correctly
 
 lint: ## Run the linter
 	uv run ruff check .
+	uv run ruff format --check .
 
 test:  ## Run tests
 	uv run pytest
