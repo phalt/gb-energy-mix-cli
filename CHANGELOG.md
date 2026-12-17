@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-17
+
 ### Changed
 
 - `gbeng` with no command opens the live dashboard. `gbeng mix --live` is removed.
@@ -14,8 +16,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 
 - The dashboard remembers the theme you pick (Ctrl+P) in `~/.config/gbeng/config.json`.
+- `refresh_seconds` in the same file sets how often the dashboard fetches. The default is now 30 seconds (was 5 minutes) and the minimum is 5.
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-12-17
 
 ### Added
 
