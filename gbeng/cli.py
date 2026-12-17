@@ -11,7 +11,7 @@ from gbeng.display import render
 def main(ctx: click.Context):
     """GB electricity grid mix in your terminal.
 
-    With no command, open the live dashboard. It refreshes every 5 minutes.
+    With no command, open the live dashboard. It refreshes every 30 seconds by default.
     """
     if ctx.invoked_subcommand is None:
         from gbeng.tui import GridApp  # Textual is slow to import; keep the snapshot path fast.

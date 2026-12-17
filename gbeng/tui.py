@@ -11,8 +11,6 @@ from gbeng.api import GridError, fetch_grid
 from gbeng.display import clock, render
 from gbeng.grid import Grid
 
-REFRESH_SECONDS = 300  # The API publishes every 30 minutes.
-
 
 class GridApp(App):
     TITLE = "gbeng"
@@ -23,10 +21,10 @@ class GridApp(App):
     ]
     CSS = "VerticalScroll { padding: 0 1; }"
 
-    def __init__(self, fetch: Callable[[], Grid] = fetch_grid, refresh_seconds: float = REFRESH_SECONDS):
+    def __init__(self, fetch: Callable[[], Grid] = fetch_grid, refresh_seconds: float | None = None):
         super().__init__()
         self._fetch = fetch
-        self._refresh_seconds = refresh_seconds
+        self._refresh_seconds = config.refresh_seconds() if refresh_seconds is None else refresh_seconds
 
     def compose(self) -> ComposeResult:
         yield Header(show_clock=True)

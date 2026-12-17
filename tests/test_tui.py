@@ -99,3 +99,8 @@ def test_unknown_saved_theme_is_ignored():
             return app.theme
 
     assert asyncio.run(run()) == "textual-dark"
+
+
+def test_refresh_rate_comes_from_config():
+    config.save(refresh_seconds=45)
+    assert GridApp(fetch=FakeApi(make_grid()))._refresh_seconds == 45

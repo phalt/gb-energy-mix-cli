@@ -19,7 +19,7 @@ All data comes from `https://api.carbonintensity.org.uk`. Each fetch makes two r
 
 `gbeng.api.fetch_grid()` parses both responses into a `gbeng.grid.Grid`. Any HTTP error or unexpected response becomes a `GridError`. Nothing past the API boundary reads raw JSON.
 
-The API publishes every 30 minutes. The live dashboard fetches every 5 minutes in a worker thread, so the UI never blocks. If a fetch fails, the dashboard keeps the last good data and shows a notification.
+The API publishes every 30 minutes. The live dashboard fetches every `refresh_seconds` (default 30, minimum 5) in a worker thread, so the UI never blocks. If a fetch fails, the dashboard keeps the last good data and shows a notification.
 
 ## Display
 
@@ -38,7 +38,7 @@ Colours are hex values, not ANSI names, because terminal themes and Textual rema
 
 ## Settings
 
-The dashboard saves the theme picked in the command palette (Ctrl+P) to `$XDG_CONFIG_HOME/gbeng/config.json` (default `~/.config/gbeng/config.json`), and applies it on the next run. `gbeng.config` reads and writes this file. A missing, broken or unwritable file is ignored. An unknown theme name is ignored.
+The dashboard saves the theme picked in the command palette (Ctrl+P) to `$XDG_CONFIG_HOME/gbeng/config.json` (default `~/.config/gbeng/config.json`), and applies it on the next run. The same file can set `refresh_seconds`. `gbeng.config` reads and writes this file. A missing, broken or unwritable file is ignored. An unknown theme name or a non-number refresh rate is ignored.
 
 ## Non-goals
 

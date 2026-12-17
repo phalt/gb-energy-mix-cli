@@ -27,3 +27,15 @@ def save(**settings) -> None:
         path.write_text(json.dumps(load() | settings, indent=2) + "\n")
     except OSError:
         pass
+
+
+DEFAULT_REFRESH_SECONDS = 30
+MIN_REFRESH_SECONDS = 5  # Keep a typo from hammering the API.
+
+
+def refresh_seconds() -> float:
+    """The saved dashboard refresh rate, or the default when it is missing or not a number."""
+    value = load().get("refresh_seconds")
+    if isinstance(value, bool) or not isinstance(value, int | float):
+        return DEFAULT_REFRESH_SECONDS
+    return max(value, MIN_REFRESH_SECONDS)

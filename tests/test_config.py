@@ -32,3 +32,23 @@ def test_failed_write_is_ignored(config_home):
     (config_home / "gbeng").write_text("a file where the folder should be")
     config.save(theme="nord")
     assert config.load() == {}
+
+
+def test_refresh_seconds_defaults_to_30():
+    assert config.refresh_seconds() == 30
+
+
+def test_refresh_seconds_from_file():
+    config.save(refresh_seconds=60)
+    assert config.refresh_seconds() == 60
+
+
+def test_refresh_seconds_has_a_floor():
+    config.save(refresh_seconds=0.1)
+    assert config.refresh_seconds() == 5
+
+
+def test_refresh_seconds_ignores_bad_values():
+    for bad in ["60", None, True, [60]]:
+        config.save(refresh_seconds=bad)
+        assert config.refresh_seconds() == 30
