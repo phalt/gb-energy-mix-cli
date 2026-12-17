@@ -54,6 +54,8 @@ make test
 make lint
 ```
 
+See [RELEASING.md](RELEASING.md) to publish a new version, and [CHANGELOG.md](CHANGELOG.md) for what changed.
+
 ## Licence
 
 MIT

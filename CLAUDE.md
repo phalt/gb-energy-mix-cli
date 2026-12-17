@@ -21,6 +21,7 @@ All structural decisions (layout, tooling, conventions) follow [phalt/paulblish]
 ## Key rules
 
 - Every implementation change must include tests.
+- Every user-visible change gets a line under `## [Unreleased]` in `CHANGELOG.md`.
 - No scraping — use `https://api.carbonintensity.org.uk` directly.
 - API fetches use `httpx` (sync client). No async.
 - Display is built with `rich`. Charts are custom rich renderables. Do not add `plotext` unless the user asks.
@@ -36,6 +37,7 @@ make test           # uv run pytest
 make lint           # uv run ruff check .
 make format         # uv run ruff format .
 make clean          # remove __pycache__, dist, egg-info
+make release        # publish to PyPI; see RELEASING.md
 uv run gbeng mix          # print current mix and exit
 uv run gbeng mix --live   # live dashboard
 ```

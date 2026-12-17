@@ -25,6 +25,9 @@ clean:  ## Clear any cache files and build outputs
 	find . -type d -name __pycache__ -exec rm -rf {} +
 	find . -type d -name "*.egg-info" -exec rm -rf {} +
 
-release:  ## Build and publish the package to PyPI
+release: lint test  ## Build and publish to PyPI. See RELEASING.md
+	@test -z "$$(git status --porcelain)" || (echo "Working tree is not clean." && exit 1)
+	@test "$$(git branch --show-current)" = main || (echo "Release from main only." && exit 1)
+	git pull --ff-only
 	uv build
-	uv publish
+	uv publish dist/gbeng-$$(uv version --short)*
